@@ -56,7 +56,7 @@ function renderProducts(items, useLimit = false) {
             </div>
             <div class="product-title">${product.name}</div> 
             <div class="product-meta">
-                <span class="product-price">₹.${product.price}</span>
+                <span class="product-price">₹${product.price}</span>
                 <span class="stock-count ${product.stock < 5 ? 'stock-low' : ''}">
                     ${isOutOfStock ? 'Out of Stock' : `In Stock: ${product.stock}`}
                 </span>
@@ -259,4 +259,5 @@ socket.on('update-stock', (data) => {
             btn.innerText = "Sold Out";
         }
     }
+
 });
