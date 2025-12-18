@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftCart AI | Future of Shopping</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <nav>
+        <div class="logo">SwiftCart <span class="ai-badge">AI</span></div>
+        <div class="cart-icon" onclick="toggleCart()">
+            <div class="icon-wrapper">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <div class="hero-content">
+            <h1>Shopping, <span class="gradient-text">Reimagined.</span></h1>
+            <p>Just type what's on your mind. Our AI finds the perfect match.</p>
+            <div class="search-wrapper">
+                <div class="search-container">
+                    <i class="fa-solid fa-sparkles ai-icon"></i>
+                    <input type="text" id="search-input" placeholder="e.g., 'I need a full outfit for a winter trek'">
+                    <button onclick="performSearch()" id="search-btn">
+                        <span>Ask AI</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="loading-indicator" class="hidden">
+                <i class="fa-solid fa-circle-notch fa-spin"></i> AI is curating results...
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="section-header">
+            <h2>Curated For You</h2>
+            <span class="line"></span>
+        </div>
+        <div class="grid-container" id="product-grid"></div>
+        <div class="pagination-container" id="pagination-controls">
+            <button onclick="showMoreProducts()" class="view-more-btn">
+                View More Products <i class="fa-solid fa-angle-down"></i>
+            </button>
+        </div>
+    </main>
+
+   <div id="cart-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>Your Bag</h2>
+            <button onclick="toggleCart()" class="close-btn">&times;</button>
+        </div>
+        <ul id="cart-items-list"></ul>
+        <div class="sidebar-footer">
+            <div class="total-row">
+                <span>Total</span>
+                <span class="total-price">₹<span id="cart-total-amount">0</span></span>
+            </div>
+            <button onclick="performCheckout()" class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+    <div id="success-modal">
+        <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <h2>Order Placed!</h2>
+        <p>Thank you for shopping with SwiftCart AI. Your items are on the way.</p>
+        <button onclick="closeSuccessModal()" class="success-btn">Continue Shopping</button>
+    </div>
+
+    <div id="overlay" onclick="toggleCart()"></div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
