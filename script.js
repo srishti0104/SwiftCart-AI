@@ -1,5 +1,5 @@
-const API_URL = "http://localhost:3000/api";
-const socket = io("http://localhost:3000");
+const API_URL = "/api";
+const socket = io();
 
 // Global State
 let cart = []; // Stores objects like { id, name, price, quantity }
@@ -261,3 +261,4 @@ socket.on('update-stock', (data) => {
     }
 
 });
+
